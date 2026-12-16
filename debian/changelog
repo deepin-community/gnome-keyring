@@ -1,3 +1,9 @@
+gnome-keyring (46.2-1deepin8) unstable; urgency=medium
+
+  * Default the keyring directory to the whitebox path to prevent drift
+
+ -- zhangkun <zhangkun2@uniontech.com>  Wed, 16 Dec 2026 15:55:00 +0800
+
 gnome-keyring (46.2-1deepin7) unstable; urgency=medium
 
   * Ensure the login collection is registered after unlocking

@@ -1,0 +1,52 @@
+Index: gnome-keyring/daemon/dbus/gkd-secret-portal.c
+===================================================================
+--- gnome-keyring.orig/daemon/dbus/gkd-secret-portal.c
++++ gnome-keyring/daemon/dbus/gkd-secret-portal.c
+@@ -66,11 +66,17 @@ get_default_collection ()
+ {
+ 	char *default_path = NULL;
+ 	char *contents = NULL;
++	const gchar *customPath = g_getenv ("GNOME_KEYRING_CUSTOM_LOCAL_PATH");
+ 
+-	default_path = g_build_filename (g_get_user_data_dir (),
+-	                                 "keyrings",
+-	                                 "default",
+-	                                 NULL);
++	if (customPath && customPath[0]) {
++		default_path = g_build_filename (customPath, "default", NULL);
++	} else {
++		default_path = g_build_filename (g_get_home_dir (),
++		                                 ".local", "share",
++		                                 "deepin-keyrings-wb",
++		                                 "default",
++		                                 NULL);
++	}
+ 	if (g_file_get_contents (default_path, &contents, NULL, NULL)) {
+ 		g_strstrip (contents);
+ 		if (!contents[0]) {
+Index: gnome-keyring/daemon/dbus/gkd-secret-service.c
+===================================================================
+--- gnome-keyring.orig/daemon/dbus/gkd-secret-service.c
++++ gnome-keyring/daemon/dbus/gkd-secret-service.c
+@@ -177,7 +177,7 @@ get_default_path (void)
+ #endif
+ 
+ 	if (alias_directory == NULL) {
+-		new_directory = g_build_filename (g_get_user_data_dir (), "keyrings", NULL);
++		new_directory = g_build_filename (g_get_home_dir (), ".local", "share", "deepin-keyrings-wb", NULL);
+ 		old_directory = g_build_filename (g_get_home_dir (), ".gnome2", "keyrings", NULL);
+ 
+ 		if (!g_file_test (new_directory, G_FILE_TEST_IS_DIR) &&
+Index: gnome-keyring/pkcs11/gkm/gkm-util.c
+===================================================================
+--- gnome-keyring.orig/pkcs11/gkm/gkm-util.c
++++ gnome-keyring/pkcs11/gkm/gkm-util.c
+@@ -155,7 +155,7 @@ gkm_util_locate_keyrings_directory (void
+ 	}
+ 
+ 	old_directory = g_build_filename (g_get_home_dir (), ".gnome2", "keyrings", NULL);
+-	new_directory = g_build_filename (g_get_user_data_dir (), "keyrings", NULL);
++	new_directory = g_build_filename (g_get_home_dir (), ".local", "share", "deepin-keyrings-wb", NULL);
+ 
+ 	/*
+ 	 * If the new XDG directory doesn't exist, and the old one does,
