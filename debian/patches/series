@@ -9,3 +9,4 @@ deepin-Ensure-the-login-collection-is-registered-after-unlocking.patch
 update-tips-to-unlock-login-keyring.patch
 0006-change-control-file-error-to-warning.patch
 deepin-Ensure-the-login-collection-is-registered-after-change-login.patch
+0007-uniontech-default-keyring-directory-to-whitebox.patch
